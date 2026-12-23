@@ -122,7 +122,6 @@
     ntH: 'Sites stop glaring at night', ntP: 'Dark pages dim white sites even when the site has no dark mode of its own. Colors may be off on some sites, and then it is easy to switch off.',
     moH: 'And more, every day',
     dlH: 'New day, new browser', setT: 'Installer', setP: 'Shortcuts and a normal Windows uninstall. Right for almost everyone.', porT: 'Portable', porP: 'One file, nothing to install. Handy for a quick try.',
-    soon: 'The 2.0.0 files are still being uploaded. For now the buttons lead to the releases page.',
     tip1: '<b>Windows shows a warning?</b> The build has no digital signature. Choose “More info”, then “Run anyway”.',
     tip2: '<b>Coming from Aura?</b> Close it before the first start. Solis copies your tabs, passwords, bookmarks and themes and leaves Aura as it is.',
     tip3: '<b>Check your file</b> against the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>.', rel: 'All versions', up: 'Back to top',
@@ -154,19 +153,8 @@
 
   /* ---------- downloads ---------- */
 
-  // Buttons lead to the releases page until GitHub confirms the file is there.
-  fetch(`https://api.github.com/repos/v3exx1in/Solis/releases/tags/v${RELEASE.version}`)
-    .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
-    .then(({ assets }) => {
-      let missing = false;
-      for (const kind of ['setup', 'portable']) {
-        const file = assets.find((a) => a.name === RELEASE[kind].file && a.state === 'uploaded');
-        if (!file) { missing = true; continue; }
-        $$(`[data-dl="${kind}"]`).forEach((a) => { a.href = RELEASE[kind].url; });
-      }
-      $('#soon').hidden = !missing;
-    })
-    .catch(() => { /* the releases page still works */ });
+  // Direct links from RELEASE. Without this script the buttons open the releases page.
+  $$('[data-dl]').forEach((a) => { a.href = RELEASE[a.dataset.dl].url; });
 
   heroTime();
   shown = target();
