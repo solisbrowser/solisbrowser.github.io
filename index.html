@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solis: браузер, который живёт по солнцу</title>
+<meta name="description" content="Solis — бесплатный браузер для Windows с живым небом, двумя страницами рядом, режимом чтения, защитой от слежки и видом, который настраиваешь сам.">
+<meta name="theme-color" content="#1c2350">
+<link rel="canonical" href="https://solisbrowser.github.io/">
+<meta property="og:title" content="Solis: браузер, который живёт по солнцу">
+<meta property="og:description" content="Бесплатно для Windows 10 и 11.">
+<meta property="og:image" content="https://solisbrowser.github.io/assets/shots/dawn.jpg">
+<link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="stars" id="stars"></div>
+  <svg viewBox="0 0 1440 320" preserveAspectRatio="none"><path class="h1" d="M0 170C180 90 300 120 460 160S760 60 930 110s300 90 510 10V320H0Z"/><path class="h2" d="M0 230C160 170 330 200 520 225S860 150 1040 190s260 60 400 20V320H0Z"/><path class="h3" d="M0 285C220 240 420 262 640 280S1080 232 1440 268V320H0Z"/></svg>
+</div>
+
+<header class="nav">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="" width="34" height="34">Solis</a>
+  <div class="day" aria-hidden="true"><span id="clock">06:00</span><div class="track"><i id="sunlet"></i></div></div>
+  <button id="lang" type="button">English</button>
+  <a class="btn small" href="#download" data-t="get">Скачать</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="words">
+    <h1 data-t="h1">Браузер, который живёт по солнцу</h1>
+    <p class="lead" data-t="lead">Небо на новой вкладке меняется вместе с днём за окном. А всё остальное в Solis можно настроить под себя.</p>
+    <div class="row"><a class="btn" data-dl="setup" href="https://github.com/v3exx1in/Solis/releases/latest" data-t="dlWin">Скачать для Windows</a></div>
+    <p class="note" data-t="free">Бесплатно, для Windows 10 и 11</p>
+  </div>
+  <div class="stage">
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <div class="win" id="heroWin"><img src="assets/shots/dawn.jpg" alt="Новая вкладка Solis на рассвете" width="1000" height="1064"><img src="assets/shots/noon.jpg" alt="" width="1000" height="1064"><img src="assets/shots/dusk.jpg" alt="" width="1000" height="1064"><img src="assets/shots/night.jpg" alt="" width="1000" height="1064"></div>
+    <label class="time"><span data-t="drag">Подвигай солнце</span><input type="range" id="time" min="6" max="24" step="0.05" value="7" aria-label="Время суток"></label>
+  </div>
+</section>
+
+<section class="scenes" id="looks">
+  <div class="words"><h2 data-t="scH">Восемь сцен, и каждую можно переделать</h2>
+    <p data-t="scP">Сцена меняет сразу всё: тему, обои, эффект и шрифт часов. Дальше крути сам: 10 тем, свои цвета, скругления, плотность, вкладки сверху или сбоку, свой CSS. Готовым видом можно поделиться одним кодом.</p>
+    <div class="chips" id="chips" role="group" aria-label="Сцены"></div></div>
+  <div class="win"><img id="sceneImg" src="assets/shots/hanami.jpg" alt="Сцена Hanami" width="1000" height="1064" loading="lazy"></div>
+</section>
+
+<section class="flip">
+  <div class="words"><h2 data-t="rdH">F9 убирает всё лишнее</h2>
+    <p data-t="rdP">Режим чтения оставляет текст и картинки, а баннеры, меню и боковые колонки прячет. Потяни границу и сравни.</p></div>
+  <div class="win cmp" style="--p:52%"><img src="assets/shots/article.jpg" alt="Статья с рекламой" width="1000" height="1064" loading="lazy"><img class="over" src="assets/shots/reader.jpg" alt="Та же статья в режиме чтения" width="1000" height="1064" loading="lazy"><input type="range" min="0" max="100" value="52" aria-label="Сравнить обычную страницу и режим чтения"></div>
+</section>
+
+<section>
+  <div class="words"><h2 data-t="spH">Две страницы в одном окне</h2>
+    <p data-t="spP"><kbd>Ctrl</kbd> <kbd>\</kbd> ставит вкладки рядом. Разделитель двигается мышью, а адресная строка относится к той половине, где ты кликнул.</p></div>
+  <div class="win"><img src="assets/shots/split.jpg" alt="План на вечер и статья открыты рядом" width="1000" height="1064" loading="lazy"></div>
+</section>
+
+<section class="flip shield">
+  <div class="words"><p class="big">12</p><h2 data-t="shH">Столько следилок не прошло на одной странице</h2>
+    <p data-t="shP">Это наша тестовая страница с двенадцатью известными счётчиками. Щит не пустил ни одного. Он работает по списку доменов, поэтому рекламу внутри YouTube не уберёт. Камеру, микрофон и геопозицию сайты просят отдельно.</p></div>
+  <div class="win zoom"><img src="assets/shots/shield.jpg" alt="Панель щита: 12 заблокировано" width="1000" height="1064" loading="lazy"></div>
+</section>
+
+<section>
+  <div class="words"><h2 data-t="ntH">Ночью сайты не слепят</h2>
+    <p data-t="ntP">Тёмный режим гасит белые страницы, даже если сайт сам так не умеет. На некоторых сайтах цвета могут сбиться, тогда его легко выключить.</p></div>
+  <div class="win cmp" style="--p:48%"><img src="assets/shots/article.jpg" alt="Светлая страница" width="1000" height="1064" loading="lazy"><img class="over" src="assets/shots/dark.jpg" alt="Та же страница в тёмном режиме" width="1000" height="1064" loading="lazy"><input type="range" min="0" max="100" value="48" aria-label="Сравнить светлую и тёмную страницу"></div>
+</section>
+
+<section class="more"><h2 data-t="moH">И ещё, каждый день</h2><dl id="more"></dl></section>
+
+<section class="get" id="download">
+  <img src="assets/logo.svg" alt="" width="112" height="112">
+  <h2 data-t="dlH">Новый день, новый браузер</h2>
+  <div class="files">
+    <a data-dl="setup" href="https://github.com/v3exx1in/Solis/releases/latest"><b data-t="setT">Установщик</b><span data-t="setP">Ярлыки, обычное удаление через Windows. Подойдёт почти всем.</span><small data-size="setup"></small></a>
+    <a data-dl="portable" href="https://github.com/v3exx1in/Solis/releases/latest"><b data-t="porT">Portable</b><span data-t="porP">Один файл без установки. Удобно, чтобы просто попробовать.</span><small data-size="portable"></small></a>
+  </div>
+  <p id="soon" class="soon" hidden data-t="soon">Файлы версии 2.0.0 ещё загружаются. Кнопки пока ведут на страницу релизов.</p>
+  <div class="tips">
+    <p data-t="tip1"><b>Windows предупреждает?</b> У сборки нет цифровой подписи. Нажми «Подробнее», потом «Выполнить в любом случае».</p>
+    <p data-t="tip2"><b>Был Aura?</b> Закрой её перед первым запуском. Solis скопирует вкладки, пароли, закладки и темы, а саму Aura не тронет.</p>
+    <p data-t="tip3"><b>Проверить файл</b> можно по <a href="downloads/SHA256SUMS.txt">контрольным суммам SHA-256</a>.</p>
+  </div>
+</section>
+</main>
+<footer><span>Solis 2.0.0</span><a href="https://github.com/v3exx1in/Solis">GitHub</a><a href="https://github.com/v3exx1in/Solis/releases" data-t="rel">Все версии</a><a href="#top" data-t="up">Наверх</a></footer>
+<script src="app.js"></script>
+</body>
+</html>
