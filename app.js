@@ -3,9 +3,9 @@
 
   // scripts/site-release.mjs rewrites this block after every build.
   const RELEASE = {
-    version: '2.0.0',
-    portable: {"file":"Solis-2.0.0-portable.exe","size":103755784,"sha":"5844b2bac9aecfc2226ee89341e6b81357c174db5d66ed178fc9434e202570ca","url":"https://github.com/v3exx1in/Solis/releases/download/v2.0.0/Solis-2.0.0-portable.exe"},
-    setup: {"file":"Solis-2.0.0-Setup.exe","size":113922635,"sha":"be10c7c3d539a407b060c2b08b0e2fad6bd695cee48dd35181e43a7b9ef16516","url":"https://github.com/v3exx1in/Solis/releases/download/v2.0.0/Solis-2.0.0-Setup.exe"},
+    version: '2.1.0',
+    portable: {"file":"Solis-2.1.0-portable.exe","size":103781487,"sha":"aa78924c282e97c18b28e2c1cafe6e823ef8dca6bc1c4931792ded72de9b88c2","url":"https://github.com/v3exx1in/Solis/releases/download/v2.1.0/Solis-2.1.0-portable.exe"},
+    setup: {"file":"Solis-2.1.0-Setup.exe","size":113948089,"sha":"dea5207965c207e1a73474c68ac0b0159bc03723de9cde7b2c82fc22c441441e","url":"https://github.com/v3exx1in/Solis/releases/download/v2.1.0/Solis-2.1.0-Setup.exe"},
   };
 
   const $ = (s) => document.querySelector(s);
@@ -102,6 +102,7 @@
   /* ---------- languages ---------- */
 
   const MORE = [
+    ['Расширения Chrome', 'Ставятся прямо из Chrome Web Store: Dark Reader, uBlock Origin Lite, Bitwarden. Работают не все.', 'Chrome extensions', 'Add them right from the Chrome Web Store: Dark Reader, uBlock Origin Lite, Bitwarden. Not every one works.'],
     ['Таймер фокуса', 'Пока он идёт, отвлекающие сайты из твоего списка не открываются.', 'Focus timer', 'While it runs, the distracting sites on your list stay closed.'],
     ['Задачи, заметки, погода', 'Живут прямо на новой вкладке.', 'To-dos, notes, weather', 'Right there on the new tab.'],
     ['Приватное окно', 'История и вкладки не сохраняются, данные сайтов исчезают вместе с окном.', 'Private window', 'No history or saved tabs, and site data goes away with the window.'],
@@ -124,7 +125,7 @@
     dlH: 'New day, new browser', setT: 'Installer', setP: 'Shortcuts and a normal Windows uninstall. Right for almost everyone.', porT: 'Portable', porP: 'One file, nothing to install. Handy for a quick try.',
     tip1: '<b>Windows shows a warning?</b> The build has no digital signature. Choose “More info”, then “Run anyway”.',
     tip2: '<b>Coming from Aura?</b> Close it before the first start. Solis copies your tabs, passwords, bookmarks and themes and leaves Aura as it is.',
-    tip3: '<b>Check your file</b> against the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>.', rel: 'All versions', up: 'Back to top',
+    tip3: '<b>Check your file</b> against the <a href="downloads/SHA256SUMS.txt">SHA-256 checksums</a>.', up: 'Back to top',
   };
   const RU = Object.fromEntries($$('[data-t]').map((e) => [e.dataset.t, e.innerHTML]));
   RU.get = 'Скачать';
